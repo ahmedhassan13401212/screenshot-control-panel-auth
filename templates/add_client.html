@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Add Client by ID</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Client ID</label>
+    <input class="form-control" name="unique_id" required>
+  </div>
+  <button class="btn btn-primary">Add Client</button>
+</form>
+{% endblock %}

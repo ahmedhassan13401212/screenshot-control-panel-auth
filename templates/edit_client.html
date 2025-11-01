@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Client: {{ client.unique_id }}</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Status</label>
+    <select class="form-control" name="status">
+      <option value="started" {% if client.status == "started" %}selected{% endif %}>Started</option>
+      <option value="stopped" {% if client.status == "stopped" %}selected{% endif %}>Stopped</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Folder ID</label>
+    <input class="form-control" name="folder_id" value="{{ client.folder_id }}">
+  </div>
+  <div class="mb-3">
+    <label>Interval (seconds)</label>
+    <input class="form-control" name="interval" type="number" value="{{ client.interval }}">
+  </div>
+  <button class="btn btn-success">Save</button>
+</form>
+{% endblock %}

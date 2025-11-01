@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Clients Dashboard</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Status</th>
+      <th>Folder ID</th>
+      <th>Interval</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="clients-table-body">
+    {% for c in clients %}
+    <tr>
+      <td>{{ c.unique_id }}</td>
+      
+      <!-- 🔘 STATUS TOGGLE BUTTON -->
+      <td>
+        <form action="{{ url_for('api_update_client', unique_id=c.unique_id) }}" method="post" style="display:inline;">
+          <input type="hidden" name="status" value="{{ 'stopped' if c.status == 'running' else 'running' }}">
+          <button type="submit" class="btn btn-sm {{ 'btn-danger' if c.status == 'running' else 'btn-success' }}">
+            {{ 'Stop' if c.status == 'running' else 'Start' }}
+          </button>
+        </form>
+      </td>
+
+      <!-- 📂 Folder ID -->
+      <td>
+        <form method="POST" action="{{ url_for('api_update_client', unique_id=c.unique_id) }}">
+          <input type="text" name="folder_id" value="{{ c.folder_id }}" style="width:120px;">
+      </td>
+
+      <!-- ⏱ Interval -->
+      <td>
+          <input type="number" name="interval" value="{{ c.interval }}" style="width:60px;">
+      </td>
+
+      <!-- ⚙️ Actions -->
+      <td>
+          <input type="hidden" name="status" value="{{ c.status }}">
+          <button class="btn btn-primary btn-sm" type="submit">Update</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('delete_client', client_id=c.id) }}" style="display:inline;" onsubmit="return confirm('Delete this client?');">
+          <button class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- ✅ SOCKET.IO (optional auto-refresh) -->
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+<script>
+  const socket = io();
+  socket.on("connect", () => console.log("Connected to control panel via Socket.IO"));
+  socket.on("client_update", data => {
+    console.log("Client update event:", data);
+    location.reload();
+  });
+</script>
+{% endblock %}
